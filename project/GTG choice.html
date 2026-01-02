@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GTG Comparison</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: #ffffff;
+}
+
+.compare-section {
+  max-width: 1150px;
+  margin: 80px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.compare-section h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #0f3b2c;
+}
+
+.compare-table {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+}
+
+.cell {
+  padding: 16px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 14px;
+  text-align: center;
+}
+
+.cell:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+.header {
+  background: #f9f9f9;
+  font-weight: 600;
+}
+
+.highlight {
+  background: #ecf7f1;
+}
+
+.brand img {
+  width: 100px;
+  height: 88px;
+  border-radius: 16px;
+  margin-bottom: 6px;
+}
+
+
+.brand-name-gtg {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 100%;
+  text-align: center;
+}
+
+.brand-name-small {
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 19.16px;
+  text-align: center;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.icon.check {
+  background: #0f6d44;
+  color: white;
+}
+
+.icon.cross {
+  border: 2px solid #bdbdbd;
+  color: #bdbdbd;
+}
+
+
+.compare-cta {
+  margin-top: 35px;
+}
+
+.compare-cta button {
+  background: #0f6d44;
+  color: #fff;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+.gtg-footer {
+  background: #06381f;
+  color: #ffffff;
+  padding: 60px 40px;
+  margin-top: 80px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.8fr;
+  gap: 40px;
+}
+
+
+.footer-left h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 60px;
+}
+
+.footer-links a {
+  display: block;
+  color: #d9e6df;
+  text-decoration: none;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d9e6df;
+  text-decoration: none;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.footer-social i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0f5132;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+
+.footer-newsletter h4 {
+  font-size: 15px;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.newsletter-box {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.newsletter-box input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ffffff55;
+  background: transparent;
+  color: white;
+}
+
+.newsletter-box button {
+  background: #8a5a1f;
+  border: none;
+  color: white;
+  padding: 0 22px;
+  cursor: pointer;
+}
+
+
+.footer-newsletter a,
+.footer-newsletter a:visited,
+.footer-newsletter a:hover,
+.footer-newsletter a:active {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+
+@media (max-width: 900px) {
+  .compare-table {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+
+  .newsletter-box {
+    flex-direction: column;
+  }
+
+  .newsletter-box button {
+    margin-top: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section class="compare-section">
+  <h2>Why GTG is the #1 Choice</h2>
+
+  <div class="compare-table">
+    <div class="cell header">Qualities</div>
+
+    <div class="cell header highlight brand">
+      <img src="new.jpg">
+      <div class="brand-name-gtg">GTG</div>
+    </div>
+
+    <div class="cell header brand">
+      <img src="first.jpg">
+      <div class="brand-name-small">Arose</div>
+    </div>
+
+    <div class="cell header brand">
+      <img src="orange.jpg">
+      <div class="brand-name-small">Bella</div>
+    </div>
+
+    <div class="cell header brand">
+      <img src="flow.jpg">
+      <div class="brand-name-small">Daisies</div>
+    </div>
+
+    <div class="cell">Potency Concentration</div>
+    <div class="cell highlight">10x</div>
+    <div class="cell">1x</div>
+    <div class="cell">1x</div>
+    <div class="cell">10x</div>
+
+    <div class="cell">Longevity</div>
+    <div class="cell highlight"><div class="icon check">✓</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✓</div></div>
+
+    <div class="cell">Sillage</div>
+    <div class="cell highlight"><div class="icon check">✓</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+
+    <div class="cell">Bottle Design Score</div>
+    <div class="cell highlight">9</div>
+    <div class="cell">5</div>
+    <div class="cell">6</div>
+    <div class="cell">2</div>
+
+    <div class="cell">Blend & Harmony</div>
+    <div class="cell highlight"><div class="icon check">✓</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+
+    <div class="cell">Skin Compatibility</div>
+    <div class="cell highlight"><div class="icon check">✓</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+
+    <div class="cell">Scent Profile</div>
+    <div class="cell highlight"><div class="icon check">✓</div></div>
+    <div class="cell"><div class="icon cross">✓</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+
+    <div class="cell">Price vs Quality</div>
+    <div class="cell highlight"><div class="icon check">✓</div></div>
+    <div class="cell"><div class="icon cross">✓</div></div>
+    <div class="cell"><div class="icon cross">✕</div></div>
+    <div class="cell"><div class="icon cross">✓</div></div>
+  </div>
+
+  <div class="compare-cta">
+    <button>Try It Risk-Free</button>
+  </div>
+</section>
+
+<footer class="gtg-footer">
+  <div class="footer-container">
+
+    <div class="footer-left">
+      <h2>GTG</h2>
+      <div class="footer-links">
+        <div>
+          <a href="#">Home</a>
+          <a href="#">Shop</a>
+          <a href="#">Fragrances</a>
+        </div>
+        <div>
+          <a href="#">About Us</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-social">
+      <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+      <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="#"><i class="fab fa-x-twitter"></i> X</a>
+    </div>
+
+    <div class="footer-newsletter">
+      <h4>Join our newsletter to stay up to date on features and releases.</h4>
+      <div class="newsletter-box">
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </div>
+      <p>
+        By subscribing you agree to our <a href="#">Privacy Policy</a> and receive updates.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GTG Perfume - Subscription</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f5f6f7;
+  padding: 15px; 
+}
+
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 18px;
+  padding: clamp(15px, 5vw, 30px); /* Responsive padding */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #0f3b2c;
+  font-size: clamp(20px, 6vw, 28px);
+}
+
+
+.sub-box {
+  border: 1.5px solid #ddd;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sub-box.active {
+  border: 2px solid #0f6d44;
+  background: #f3fbf6;
+}
+
+.sub-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.radio input {
+  display: none;
+}
+
+.radio-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #0f6d44;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.radio input:checked + .radio-circle::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #0f6d44;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.price {
+  font-weight: 700;
+  color: #0f6d44;
+  font-size: 18px;
+  text-align: right;
+}
+
+.price span {
+  display: block; 
+  color: #aaa;
+  text-decoration: line-through;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.fragrance-title {
+  margin: 25px 0 15px;
+  font-weight: 600;
+  color: #333;
+  border-left: 4px solid #0f6d44;
+  padding-left: 10px;
+}
+
+.fragrance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.fragrance-item {
+  position: relative;
+  border: 1.5px solid #ddd;
+  border-radius: 14px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fragrance-item.active {
+  border-color: #0f6d44;
+  background: #f2fbf6;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(15, 109, 68, 0.1);
+}
+
+.fragrance-item input {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  accent-color: #0f6d44;
+  width: 18px;
+  height: 18px;
+}
+
+.fragrance-item img {
+  width: 100%;
+  max-width: 70px;
+  margin: 10px 0;
+}
+
+.fragrance-item p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f3b2c;
+}
+
+.badge {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  background: #8a5a1f;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+
+.include-box {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.include-box p {
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #666;
+}
+
+.include-box img {
+  width: 45px;
+  margin: 2px;
+}
+
+
+.features {
+  margin-top: 25px;
+  list-style: none;
+}
+
+.features li {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #444;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.features li::before {
+  content: "✓";
+  color: #0f6d44;
+  font-weight: bold;
+  background: #e8f4ee;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+
+.add-cart {
+  margin-top: 30px;
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(90deg, #0f6d44, #1e8f5c);
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-cart:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+
+@media (max-width: 768px) {
+  .fragrance-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 15px;
+  }
+  
+  .sub-row {
+    flex-direction: row; 
+  }
+
+  .fragrance-grid {
+    grid-template-columns: 1fr; 
+  }
+
+  .include-box {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .price {
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="sub-box active" onclick="selectPlan(0)">
+  <div class="sub-row">
+    <label class="radio">
+      <input type="radio" name="plan" id="plan0" checked>
+      <span class="radio-circle"></span>
+      Single Subscription
+    </label>
+    <div class="price"><span>$146.00</span> $99.99</div>
+  </div>
+</div>
+
+<div class="sub-box" onclick="selectPlan(1)">
+  <div class="sub-row">
+    <label class="radio">
+      <input type="radio" name="plan" id="plan1">
+      <span class="radio-circle"></span>
+      Double Subscription
+    </label>
+    <div class="price"><span>$292.00</span> $169.99</div>
+  </div>
+</div>
+
+<div class="fragrance-title">Choose Fragrance 1</div>
+<div class="fragrance-grid">
+  <label class="fragrance-item active">
+    <input type="radio" name="frag1" checked onclick="toggleFragrance(this)">
+    <span class="badge">BEST SELLER</span>
+    <img src="vf.png" alt="Original">
+    <p>Original</p>
+  </label>
+
+  <label class="fragrance-item">
+    <input type="radio" name="frag1" onclick="toggleFragrance(this)">
+    <img src="darkvi.png" alt="Lily">
+    <p>Lily</p>
+  </label>
+
+  <label class="fragrance-item">
+    <input type="radio" name="frag1" onclick="toggleFragrance(this)">
+    <img src="or.png" alt="Rose">
+    <p>Rose</p>
+  </label>
+</div>
+
+<div class="fragrance-title">Choose Fragrance 2</div>
+<div class="fragrance-grid">
+  <label class="fragrance-item">
+    <input type="radio" name="frag2" onclick="toggleFragrance(this)">
+    <img src="vf.png" alt="Original">
+    <p>Original</p>
+  </label>
+
+  <label class="fragrance-item active">
+    <input type="radio" name="frag2" checked onclick="toggleFragrance(this)">
+    <img src="darkvi.png" alt="Lily">
+    <p>Lily</p>
+  </label>
+
+  <label class="fragrance-item">
+    <input type="radio" name="frag2" onclick="toggleFragrance(this)">
+    <img src="or.png" alt="Rose">
+    <p>Rose</p>
+  </label>
+</div>
+
+<div class="include-box">
+  <div>
+    <p><b>Monthly Delivery</b></p>
+    <img src="vf.png" alt="Bottle">
+  </div>
+  <div>
+    <p><b>Free Sampler Set</b></p>
+    <img src="vf.png" alt="Mini 1">
+    <img src="darkvi.png" alt="Mini 2">
+    <img src="or.png" alt="Mini 3">
+  </div>
+</div>
+
+<ul class="features">
+  <li>1 Bottle Shipped Monthly (2 for Double Subscription)</li>
+  <li><b>Free</b> 1ml Samplers for all Signature Fragrances</li>
+  <li><strong>50% OFF Shipping</strong> on all recurring orders</li>
+  <li>Pause or Cancel Anytime after 3 months minimum</li>
+  <li>28 Day Money Back Guarantee*</li>
+</ul>
+
+
+
+</div>
+
+<script>
+function selectPlan(index) {
+  const boxes = document.querySelectorAll(".sub-box");
+  const radios = document.querySelectorAll('input[name="plan"]');
+
+  boxes.forEach(b => b.classList.remove("active"));
+  radios.forEach(r => r.checked = false);
+
+  boxes[index].classList.add("active");
+  radios[index].checked = true;
+}
+
+function toggleFragrance(input) {
+ 
+  const grid = input.closest('.fragrance-grid');
+ 
+  grid.querySelectorAll('.fragrance-item').forEach(item => {
+    item.classList.remove('active');
+  });
+
+  input.parentElement.classList.add('active');
+}
+</script>
+
+</body>
+</html>
